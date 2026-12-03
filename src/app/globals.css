@@ -1,26 +1,110 @@
 @import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Palette: Eco-Tech & Trust */
+  --solar-navy: #0B192C;
+  --solar-navy-light: #142842;
+  --solar-amber: #F59E0B;
+  --solar-amber-hover: #D97706;
+  --eco-emerald: #10B981;
+  --eco-emerald-dark: #059669;
+  --surface-offwhite: #F8FAFC;
+
+  /* Shadcn Semantic Tokens mapped to Brand */
+  --background: #FFFFFF;
+  --foreground: #0B192C;
+  --card: #FFFFFF;
+  --card-foreground: #0B192C;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B192C;
+  --primary: #0B192C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F8FAFC;
+  --secondary-foreground: #0B192C;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
+  --accent: #FEF3C7;
+  --accent-foreground: #0B192C;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #F59E0B;
+  --radius: 0.75rem;
 }
 
 @theme inline {
+  /* Custom Brand Utilities (bg-solar-navy, text-solar-amber, etc.) */
+  --color-solar-navy: var(--solar-navy);
+  --color-solar-navy-light: var(--solar-navy-light);
+  --color-solar-amber: var(--solar-amber);
+  --color-solar-amber-hover: var(--solar-amber-hover);
+  --color-eco-emerald: var(--eco-emerald);
+  --color-eco-emerald-dark: var(--eco-emerald-dark);
+  --color-surface: var(--surface-offwhite);
+
+  /* Shadcn Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Border Radius Scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-solar-amber/20 selection:text-solar-navy;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-solar-navy;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Glassmorphism & Eco-Tech Surfaces */
+@layer utilities {
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-md border-b border-slate-200/70 shadow-xs;
+  }
+
+  .glass-card-dark {
+    @apply bg-solar-navy/85 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .glass-card-light {
+    @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm;
+  }
 }
