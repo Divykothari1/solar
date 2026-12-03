@@ -43,11 +43,10 @@ export function LeadCaptureForm() {
       email: "",
       propertyType: "residential",
       monthlyBill: 6500,
-      city: "Ahmedabad",
+      city: "Vadodara",
     },
   });
 
-  // Auto-populate form when user clicks "Lock In This Estimate" in Calculator
   useEffect(() => {
     if (lockedEstimate) {
       setValue("propertyType", lockedEstimate.input.propertyType);
@@ -81,24 +80,24 @@ export function LeadCaptureForm() {
     <section
       id="lead-form"
       aria-labelledby="lead-form-heading"
-      className="bg-white py-20 lg:py-24"
+      className="bg-white py-16 sm:py-20 lg:py-24 overflow-x-clip"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 items-start">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 items-start">
           {/* Left Persuasion Column */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-5">
             <span className="inline-block rounded-full bg-solar-amber/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
-              Free Engineering Consultation
+              Free Site Review &amp; Consultation
             </span>
             <h2
               id="lead-form-heading"
               className="font-heading text-3xl font-extrabold text-solar-navy sm:text-4xl"
             >
-              Book Your Free 3D Site Survey &amp; Custom Quote
+              Book Your Free Site Survey &amp; Custom Proposal
             </h2>
-            <p className="text-slate-600 leading-relaxed">
-              Get an exact roof shadow report, Tier-1 equipment bill of
-              materials, and confirmed subsidy eligibility—with zero obligation.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Get a site-specific roof assessment, proposed panel layout,
+              component list, and clear quotation from RAAMESHT SOLAR ENERGY.
             </p>
 
             <div className="space-y-4 pt-2">
@@ -106,10 +105,11 @@ export function LeadCaptureForm() {
                 <ShieldCheck className="h-5 w-5 text-eco-emerald shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-solar-navy text-sm">
-                    100% Transparent Pricing
+                    Clear, Transparent Scope
                   </p>
                   <p className="text-xs text-slate-500">
-                    No hidden DISCOM or liaisoning charges.
+                    Every component, capacity, and documentation step explained
+                    in simple language.
                   </p>
                 </div>
               </div>
@@ -117,10 +117,10 @@ export function LeadCaptureForm() {
                 <PhoneCall className="h-5 w-5 text-eco-emerald shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-solar-navy text-sm">
-                    2-Hour Engineer Callback
+                    Direct Vadodara Team Support
                   </p>
                   <p className="text-xs text-slate-500">
-                    Talk directly to a solar design engineer, not a call center.
+                    Speak directly with our local solar coordination team.
                   </p>
                 </div>
               </div>
@@ -128,13 +128,12 @@ export function LeadCaptureForm() {
           </div>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-sm">
-            {/* Locked Estimate Banner */}
+          <div className="lg:col-span-7 w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-surface p-4 sm:p-8 shadow-sm">
             {lockedEstimate && (
-              <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-eco-emerald/30 bg-eco-emerald/10 px-4 py-3 text-sm">
-                <div className="flex items-center gap-2.5 text-solar-navy">
-                  <Lock className="h-4 w-4 text-eco-emerald-dark shrink-0" />
-                  <span>
+              <div className="mb-5 flex items-start justify-between gap-2.5 rounded-xl border border-eco-emerald/30 bg-eco-emerald/10 px-3.5 py-3 text-xs sm:text-sm">
+                <div className="flex items-start gap-2 text-solar-navy min-w-0">
+                  <Lock className="h-4 w-4 text-eco-emerald-dark shrink-0 mt-0.5" />
+                  <span className="break-words">
                     <strong>
                       {lockedEstimate.result.recommendedKw} kW Estimate Locked
                     </strong>{" "}
@@ -147,7 +146,7 @@ export function LeadCaptureForm() {
                   type="button"
                   onClick={clearLockedEstimate}
                   aria-label="Clear locked estimate"
-                  className="text-slate-500 hover:text-solar-navy"
+                  className="text-slate-500 hover:text-solar-navy shrink-0 p-0.5"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -155,7 +154,7 @@ export function LeadCaptureForm() {
             )}
 
             {serverResponse?.success ? (
-              <div className="rounded-2xl bg-white border border-eco-emerald/30 p-8 text-center space-y-4">
+              <div className="rounded-2xl bg-white border border-eco-emerald/30 p-6 sm:p-8 text-center space-y-4">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-eco-emerald/15 text-eco-emerald-dark">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
@@ -184,10 +183,10 @@ export function LeadCaptureForm() {
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="space-y-5"
+                className="space-y-4 sm:space-y-5 w-full min-w-0"
               >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-name"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -197,7 +196,7 @@ export function LeadCaptureForm() {
                     <Input
                       id="lead-name"
                       placeholder="e.g. Rajesh Patel"
-                      className="bg-white"
+                      className="h-10 w-full max-w-full bg-white"
                       {...register("name")}
                     />
                     {errors.name && (
@@ -207,7 +206,7 @@ export function LeadCaptureForm() {
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-phone"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -218,7 +217,7 @@ export function LeadCaptureForm() {
                       id="lead-phone"
                       type="tel"
                       placeholder="e.g. 9876543210"
-                      className="bg-white"
+                      className="h-10 w-full max-w-full bg-white"
                       {...register("phone")}
                     />
                     {errors.phone && (
@@ -229,8 +228,8 @@ export function LeadCaptureForm() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-email"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -241,7 +240,7 @@ export function LeadCaptureForm() {
                       id="lead-email"
                       type="email"
                       placeholder="you@company.com"
-                      className="bg-white"
+                      className="h-10 w-full max-w-full bg-white"
                       {...register("email")}
                     />
                     {errors.email && (
@@ -251,7 +250,7 @@ export function LeadCaptureForm() {
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-city"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -261,7 +260,7 @@ export function LeadCaptureForm() {
                     <select
                       id="lead-city"
                       {...register("city")}
-                      className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {SITE_CONFIG.serviceCities.map((c) => (
                         <option key={c} value={c}>
@@ -277,8 +276,8 @@ export function LeadCaptureForm() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-property"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -288,15 +287,17 @@ export function LeadCaptureForm() {
                     <select
                       id="lead-property"
                       {...register("propertyType")}
-                      className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <option value="residential">Residential Home</option>
                       <option value="commercial">Commercial Building</option>
-                      <option value="industrial">Industrial Factory / Shed</option>
+                      <option value="industrial">
+                        Industrial Factory / Shed
+                      </option>
                     </select>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="lead-bill"
                       className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
@@ -306,7 +307,7 @@ export function LeadCaptureForm() {
                     <Input
                       id="lead-bill"
                       type="number"
-                      className="bg-white"
+                      className="h-10 w-full max-w-full bg-white"
                       {...register("monthlyBill", { valueAsNumber: true })}
                     />
                     {errors.monthlyBill && (
@@ -327,16 +328,16 @@ export function LeadCaptureForm() {
                   type="submit"
                   size="lg"
                   disabled={submitting}
-                  className="w-full bg-solar-amber text-solar-navy font-extrabold hover:bg-solar-amber-hover h-12 rounded-xl text-base"
+                  className="w-full h-auto min-h-12 py-3 px-4 whitespace-normal text-center bg-solar-amber text-solar-navy font-extrabold hover:bg-solar-amber-hover rounded-xl text-sm sm:text-base cursor-pointer"
                 >
                   {submitting ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin shrink-0" />
                       Submitting Request...
                     </>
                   ) : (
                     <>
-                      <Send className="mr-2 h-4 w-4" />
+                      <Send className="mr-2 h-4 w-4 shrink-0" />
                       Book Free Site Survey &amp; Get Quote
                     </>
                   )}
