@@ -5,6 +5,7 @@ import { CalculatorProvider } from "@/context/CalculatorContext";
 import { ScrollProgress } from "@/components/ui/MotionPrimitives";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/data/solarData";
 
@@ -22,20 +23,20 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.solarecotech.example.com"),
+  metadataBase: new URL("https://www.raameshtsolar.com"),
   title: {
-    default: "SolarEcoTech | Smart Residential & Commercial Solar Solutions",
-    template: "%s | SolarEcoTech",
+    default: "RAAMESHT SOLAR ENERGY | Smart Residential & Commercial Solar",
+    template: "%s | RAAMESHT SOLAR ENERGY",
   },
   description:
-    "Cut your electricity bills by up to 90% with MNRE-approved rooftop solar systems. Calculate your exact ROI, government subsidy, and 25-year savings instantly.",
+    "Based in Vadodara, Gujarat, RAAMESHT SOLAR ENERGY helps homes, housing societies, shops, offices, and industrial properties adopt practical rooftop solar solutions.",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "SolarEcoTech",
-    title: "Cut Your Electricity Bills by Up to 90% with Smart Solar",
+    siteName: "RAAMESHT SOLAR ENERGY",
+    title: "RAAMESHT SOLAR ENERGY | Let the Sun Power Your Tomorrow",
     description:
-      "Data-driven rooftop solar engineering for homes, businesses, and industries. 25-year performance warranty & hassle-free net metering.",
+      "Site-specific rooftop solar planning for residential, commercial, and industrial properties in Vadodara & Gujarat. Calculate your estimated savings instantly.",
   },
   robots: { index: true, follow: true },
 };
@@ -49,6 +50,9 @@ const localBusinessSchema = {
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE_CONFIG.address,
+    addressLocality: "Vadodara",
+    addressRegion: "Gujarat",
+    postalCode: "390019",
     addressCountry: "IN",
   },
   areaServed: SITE_CONFIG.serviceCities,
@@ -61,12 +65,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
-      <body className="min-h-screen flex flex-col bg-background text-foreground">
+      <body className="min-h-screen flex flex-col bg-background text-foreground pb-16 lg:pb-0">
         <JsonLd data={localBusinessSchema} />
         <CalculatorProvider>
+          <ScrollProgress />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <MobileStickyBar />
         </CalculatorProvider>
       </body>
     </html>

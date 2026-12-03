@@ -1,3 +1,4 @@
+
 import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, PhoneCall, ShieldCheck, Sun } from "lucide-react";
@@ -8,10 +9,9 @@ export function Footer() {
     <footer className="bg-solar-navy text-slate-300 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-solar-amber text-solar-navy">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-solar-amber text-solar-navy shrink-0">
                 <Sun className="h-5 w-5" />
               </div>
               <span className="font-heading text-lg font-extrabold text-white">
@@ -19,16 +19,16 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-slate-400">
-              Precision-engineered residential, commercial, and industrial
-              rooftop solar EPC delivering guaranteed 25-year savings.
+              Practical rooftop solar solutions for homes, housing societies,
+              shops, offices, and industrial properties across Vadodara &amp;
+              Gujarat.
             </p>
             <div className="inline-flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-eco-emerald">
-              <ShieldCheck className="h-4 w-4" />
-              MNRE &amp; ISO 9001:2015 Certified
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              Site-Specific Solar Planning
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Quick Links
@@ -47,7 +47,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Service Areas */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Service Areas
@@ -64,7 +63,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Contact Details */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">
               Contact Us
@@ -96,14 +94,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights
             reserved.
           </p>
-          <p>Built with Next.js App Router • API-Ready Architecture</p>
+          <p>{SITE_CONFIG.tagline}</p>
         </div>
       </div>
     </footer>
   );
 }
+
+export default Footer;

@@ -13,7 +13,6 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { SITE_CONFIG, TRUST_METRICS } from "@/data/solarData";
 import { MotionActionLink } from "@/components/ui/MotionPrimitives";
 
@@ -43,12 +42,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 min-w-0"
           >
-            <Badge className="mb-4 bg-white/10 text-solar-amber border border-solar-amber/30 px-3 py-1 text-[11px] sm:text-xs font-semibold tracking-wide">
-              <Sparkles className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              {SITE_CONFIG.tagline}
-            </Badge>
+            <div className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/10 text-solar-amber border border-solar-amber/30 px-3 py-1.5 text-[10px] sm:text-xs font-semibold tracking-wide leading-snug">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-normal break-words">
+                {SITE_CONFIG.tagline}
+              </span>
+            </div>
 
             <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
               Powering a Brighter Future with{" "}
@@ -118,11 +119,11 @@ export function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-solar-navy/85 via-transparent to-transparent" />
 
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 rounded-xl bg-solar-navy/85 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 flex items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] uppercase tracking-wider text-solar-amber font-bold">
                     {SITE_CONFIG.shortLocation}
                   </p>
-                  <p className="font-heading text-sm sm:text-base font-bold text-white">
+                  <p className="font-heading text-sm sm:text-base font-bold text-white truncate">
                     {SITE_CONFIG.heroSubtitle}
                   </p>
                 </div>
@@ -140,7 +141,7 @@ export function Hero() {
             <motion.div
               key={metric.label}
               whileHover={{ y: -2 }}
-              className="flex items-center gap-3 px-1.5 py-1"
+              className="flex items-center gap-3 px-1.5 py-1 min-w-0"
             >
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-solar-amber">
                 {idx === 0 && <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />}
