@@ -13,12 +13,9 @@ export const SITE_CONFIG = {
   shortLocation: "Vadodara, Gujarat, India",
   serviceCities: [
     "Vadodara",
-    "Ahmedabad",
-    "Surat",
-    "Anand",
+    "Ankleshwar",
     "Bharuch",
-    "Gandhinagar",
-    "Rajkot",
+    "Surat",
     "Other Gujarat Location",
   ],
   navLinks: [

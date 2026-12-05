@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Loader2,
   Lock,
+  MessageCircle,
   PhoneCall,
   Send,
   ShieldCheck,
@@ -23,6 +24,7 @@ import { Input } from "@/components/ui/input";
 export function LeadCaptureForm() {
   const { lockedEstimate, clearLockedEstimate } = useCalculatorContext();
   const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [serverResponse, setServerResponse] = useState<{
     success: boolean;
     referenceId?: string;
@@ -53,12 +55,14 @@ export function LeadCaptureForm() {
       setValue("monthlyBill", lockedEstimate.input.monthlyBill);
       setValue("city", lockedEstimate.input.city);
       setServerResponse(null);
+      setWhatsappUrl(null);
     }
   }, [lockedEstimate, setValue]);
 
   const onSubmit = async (data: LeadFormSchemaType) => {
     setSubmitting(true);
     setServerResponse(null);
+    setWhatsappUrl(null);
 
     const response = await submitLead({
       ...data,
@@ -71,6 +75,27 @@ export function LeadCaptureForm() {
     setServerResponse(response);
 
     if (response.success) {
+      const waMessage = [
+        `Hello ${SITE_CONFIG.brandName},`,
+        `I just submitted a solar site survey request on your website:`,
+        ``,
+        `Name: ${data.name}`,
+        `Phone: ${data.phone}`,
+        `City: ${data.city}`,
+        `Property Type: ${data.propertyType}`,
+        `Monthly Bill: ₹${data.monthlyBill}`,
+        response.referenceId ? `Booking Ref: ${response.referenceId}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const url = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        waMessage
+      )}`;
+
+      setWhatsappUrl(url);
+      window.open(url, "_blank", "noopener,noreferrer");
+
       reset();
       clearLockedEstimate();
     }
@@ -153,197 +178,215 @@ export function LeadCaptureForm() {
               </div>
             )}
 
-            {serverResponse?.success ? (
-              <div className="rounded-2xl bg-white border border-eco-emerald/30 p-6 sm:p-8 text-center space-y-4">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-eco-emerald/15 text-eco-emerald-dark">
-                  <CheckCircle2 className="h-8 w-8" />
+            {serverResponse?.success && (
+              <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-eco-emerald/40 bg-eco-emerald/10 p-4">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-5 w-5 text-eco-emerald-dark shrink-0 mt-0.5" />
+                  <div className="text-xs sm:text-sm text-solar-navy">
+                    <p className="font-bold">
+                      Request Confirmed!{" "}
+                      {serverResponse.referenceId && (
+                        <span className="font-mono font-semibold text-slate-700">
+                          ({serverResponse.referenceId})
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Saved successfully. You can submit another enquiry below
+                      anytime.
+                    </p>
+                  </div>
                 </div>
-                <h3 className="font-heading text-2xl font-extrabold text-solar-navy">
-                  Site Survey Request Confirmed!
-                </h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  {serverResponse.message}
-                </p>
-                {serverResponse.referenceId && (
-                  <p className="inline-block rounded-lg bg-slate-100 px-4 py-2 text-xs font-mono font-bold text-solar-navy">
-                    Booking Ref: {serverResponse.referenceId}
-                  </p>
-                )}
-                <div className="pt-2">
-                  <Button
+                <div className="flex items-center gap-2 shrink-0">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#1ebe5d] transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Open WhatsApp
+                    </a>
+                  )}
+                  <button
                     type="button"
-                    variant="outline"
-                    onClick={() => setServerResponse(null)}
+                    onClick={() => {
+                      setServerResponse(null);
+                      setWhatsappUrl(null);
+                    }}
+                    aria-label="Dismiss confirmation"
+                    className="text-slate-500 hover:text-solar-navy p-1"
                   >
-                    Submit Another Request
-                  </Button>
+                    <X className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                noValidate
-                className="space-y-4 sm:space-y-5 w-full min-w-0"
-              >
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-name"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      Full Name *
-                    </label>
-                    <Input
-                      id="lead-name"
-                      placeholder="e.g. Rajesh Patel"
-                      className="h-10 w-full max-w-full bg-white"
-                      {...register("name")}
-                    />
-                    {errors.name && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {errors.name.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-phone"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      10-Digit Mobile Number *
-                    </label>
-                    <Input
-                      id="lead-phone"
-                      type="tel"
-                      placeholder="e.g. 9876543210"
-                      className="h-10 w-full max-w-full bg-white"
-                      {...register("phone")}
-                    />
-                    {errors.phone && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {errors.phone.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-email"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      Email Address *
-                    </label>
-                    <Input
-                      id="lead-email"
-                      type="email"
-                      placeholder="you@company.com"
-                      className="h-10 w-full max-w-full bg-white"
-                      {...register("email")}
-                    />
-                    {errors.email && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-city"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      City *
-                    </label>
-                    <select
-                      id="lead-city"
-                      {...register("city")}
-                      className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {SITE_CONFIG.serviceCities.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.city && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {errors.city.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-property"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      Property Type *
-                    </label>
-                    <select
-                      id="lead-property"
-                      {...register("propertyType")}
-                      className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <option value="residential">Residential Home</option>
-                      <option value="commercial">Commercial Building</option>
-                      <option value="industrial">
-                        Industrial Factory / Shed
-                      </option>
-                    </select>
-                  </div>
-
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="lead-bill"
-                      className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
-                    >
-                      Avg. Monthly Bill (₹) *
-                    </label>
-                    <Input
-                      id="lead-bill"
-                      type="number"
-                      className="h-10 w-full max-w-full bg-white"
-                      {...register("monthlyBill", { valueAsNumber: true })}
-                    />
-                    {errors.monthlyBill && (
-                      <p className="mt-1 text-xs text-red-600">
-                        {errors.monthlyBill.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {serverResponse && !serverResponse.success && (
-                  <p className="rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
-                    {serverResponse.message}
-                  </p>
-                )}
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={submitting}
-                  className="w-full h-auto min-h-12 py-3 px-4 whitespace-normal text-center bg-solar-amber text-solar-navy font-extrabold hover:bg-solar-amber-hover rounded-xl text-sm sm:text-base cursor-pointer"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin shrink-0" />
-                      Submitting Request...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4 shrink-0" />
-                      Book Free Site Survey &amp; Get Quote
-                    </>
-                  )}
-                </Button>
-              </form>
             )}
+
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-4 sm:space-y-5 w-full min-w-0"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-name"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    Full Name *
+                  </label>
+                  <Input
+                    id="lead-name"
+                    placeholder="e.g. Rajesh Patel"
+                    className="h-10 w-full max-w-full bg-white"
+                    {...register("name")}
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-phone"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    10-Digit Mobile Number *
+                  </label>
+                  <Input
+                    id="lead-phone"
+                    type="tel"
+                    placeholder="e.g. 9876543210"
+                    className="h-10 w-full max-w-full bg-white"
+                    {...register("phone")}
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.phone.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-email"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    Email Address *
+                  </label>
+                  <Input
+                    id="lead-email"
+                    type="email"
+                    placeholder="you@company.com"
+                    className="h-10 w-full max-w-full bg-white"
+                    {...register("email")}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-city"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    City *
+                  </label>
+                  <select
+                    id="lead-city"
+                    {...register("city")}
+                    className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {SITE_CONFIG.serviceCities.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.city && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.city.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-property"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    Property Type *
+                  </label>
+                  <select
+                    id="lead-property"
+                    {...register("propertyType")}
+                    className="flex h-10 w-full max-w-full min-w-0 rounded-md border border-input bg-white px-3 py-1 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <option value="residential">Residential Home</option>
+                    <option value="commercial">Commercial Building</option>
+                    <option value="industrial">
+                      Industrial Factory / Shed
+                    </option>
+                  </select>
+                </div>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lead-bill"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
+                  >
+                    Avg. Monthly Bill (₹) *
+                  </label>
+                  <Input
+                    id="lead-bill"
+                    type="number"
+                    className="h-10 w-full max-w-full bg-white"
+                    {...register("monthlyBill", { valueAsNumber: true })}
+                  />
+                  {errors.monthlyBill && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.monthlyBill.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {serverResponse && !serverResponse.success && (
+                <p className="rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
+                  {serverResponse.message}
+                </p>
+              )}
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={submitting}
+                className="w-full h-auto min-h-12 py-3 px-4 whitespace-normal text-center bg-solar-amber text-solar-navy font-extrabold hover:bg-solar-amber-hover rounded-xl text-sm sm:text-base cursor-pointer"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin shrink-0" />
+                    Submitting Request...
+                  </>
+                ) : (
+                  <>
+                    <Send className="mr-2 h-4 w-4 shrink-0" />
+                    Book Free Site Survey &amp; Get Quote
+                  </>
+                )}
+              </Button>
+            </form>
           </div>
         </div>
       </div>

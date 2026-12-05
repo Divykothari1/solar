@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { ProjectPortfolio } from "@/components/sections/ProjectPortfolio";
 import { LeadCaptureForm } from "@/components/sections/LeadCaptureForm";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { OfficeMapSection } from "@/components/sections/OfficeMapSection";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <ProjectPortfolio />
       <LeadCaptureForm />
       <FaqSection />
+      <OfficeMapSection />
     </>
   );
 }
