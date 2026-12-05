@@ -5,8 +5,8 @@ export const SITE_CONFIG = {
   shortName: "RAAMESHT SOLAR",
   tagline: "CLEAN ENERGY • GREEN FUTURE • BETTER TOMORROW",
   heroSubtitle: "Let the Sun Power Your Tomorrow",
-  phone: "+91 90168 91562",
-  whatsappNumber: "919016891562",
+  phone: "919601368851",
+  whatsappNumber: "919601368851",
   email: "info@raameshtsolar.com",
   address:
     "Shop No. B-31, Sahjanand Landmark, Ajwa Road, Near Ajwa Road Sub Post Office, Bapod, Vadodara, Gujarat 390019",
