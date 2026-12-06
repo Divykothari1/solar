@@ -110,10 +110,10 @@
   }
 }
 
-/* Custom Glassmorphism & Eco-Tech Surfaces */
+/* Custom Glassmorphism & Eco-Tech Solar Surfaces */
 @layer utilities {
   .glass-nav {
-    @apply bg-white/80 backdrop-blur-md border-b border-slate-200/70 shadow-xs;
+    @apply bg-white/85 backdrop-blur-lg border-b border-slate-200/70 shadow-sm;
   }
 
   .glass-card-dark {
@@ -122,5 +122,78 @@
 
   .glass-card-light {
     @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm;
+  }
+
+  .solar-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .solar-grid-pattern-light {
+    background-image:
+      linear-gradient(to right, rgba(11, 25, 44, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 25, 44, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .btn-solar-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-solar-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-115%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.38),
+      transparent
+    );
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-solar-shimmer:hover::after {
+    transform: translateX(115%) skewX(-20deg);
+  }
+}
+
+@keyframes solar-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes solar-pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+.animate-solar-float {
+  animation: solar-float 5s ease-in-out infinite;
+}
+
+.animate-solar-pulse {
+  animation: solar-pulse-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-solar-float,
+  .animate-solar-pulse {
+    animation: none;
   }
 }

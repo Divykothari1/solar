@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Leaf, MapPin, Quote, Zap } from "lucide-react";
 import { PROJECTS } from "@/data/solarData";
 import { PropertyType } from "@/types/solar";
+import { FadeInUp } from "@/components/ui/MotionPrimitives";
 
 type FilterType = "all" | PropertyType;
 
@@ -28,12 +29,12 @@ export function ProjectPortfolio() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="bg-surface py-20 lg:py-24"
+      className="bg-surface solar-grid-pattern-light py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <FadeInUp className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <span className="inline-block rounded-full bg-solar-navy/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
+            <span className="inline-block rounded-full bg-solar-navy/10 border border-solar-navy/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
               Verified Installations
             </span>
             <h2
@@ -48,24 +49,38 @@ export function ProjectPortfolio() {
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {FILTERS.map((filter) => (
-              <button
-                key={filter.value}
-                type="button"
-                onClick={() => setActiveFilter(filter.value)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
-                  activeFilter === filter.value
-                    ? "bg-solar-navy text-white shadow-sm"
-                    : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300"
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
+          {/* Filter Pills with Spring Active Pill */}
+          <div className="flex flex-wrap gap-1.5 rounded-full bg-white p-1.5 border border-slate-200 shadow-xs">
+            {FILTERS.map((filter) => {
+              const isActive = activeFilter === filter.value;
+              return (
+                <button
+                  key={filter.value}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.value)}
+                  className={`relative z-10 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "text-slate-600 hover:text-solar-navy"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 30,
+                      }}
+                      className="absolute inset-0 -z-10 rounded-full bg-solar-navy shadow-sm"
+                    />
+                  )}
+                  {filter.label}
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </FadeInUp>
 
         {/* Project Cards Grid */}
         <div className="mt-10 grid gap-8 md:grid-cols-2">
@@ -74,11 +89,12 @@ export function ProjectPortfolio() {
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25 }}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col"
+                initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -10 }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:border-solar-amber/50 hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
@@ -86,13 +102,14 @@ export function ProjectPortfolio() {
                     alt={`${project.title} in ${project.location}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-solar-navy/40 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3 flex gap-2">
                     <span className="rounded-full bg-solar-navy/90 backdrop-blur-sm px-3 py-1 text-xs font-bold text-white capitalize">
                       {project.category}
                     </span>
-                    <span className="rounded-full bg-solar-amber px-3 py-1 text-xs font-extrabold text-solar-navy">
+                    <span className="rounded-full bg-solar-amber px-3 py-1 text-xs font-extrabold text-solar-navy shadow-sm">
                       {project.capacityLabel}
                     </span>
                   </div>
@@ -104,7 +121,7 @@ export function ProjectPortfolio() {
                       <MapPin className="h-3.5 w-3.5 text-solar-amber-hover" />
                       <span>{project.location}</span>
                     </div>
-                    <h3 className="mt-1.5 font-heading text-xl font-bold text-solar-navy">
+                    <h3 className="mt-1.5 font-heading text-xl font-bold text-solar-navy group-hover:text-solar-amber-hover transition-colors">
                       {project.title}
                     </h3>
 

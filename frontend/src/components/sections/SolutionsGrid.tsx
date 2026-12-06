@@ -1,14 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Info, ShieldCheck, Zap } from "lucide-react";
 import { SOLUTIONS } from "@/data/solarData";
 import { SolutionItem } from "@/types/solar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +14,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  FadeInUp,
+  MotionActionLink,
+  MotionButton,
+} from "@/components/ui/MotionPrimitives";
 
 const SOLUTION_IMAGES: Record<string, string> = {
   residential:
@@ -44,8 +47,8 @@ export function SolutionsGrid() {
       className="bg-white py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-eco-emerald/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-eco-emerald-dark">
+        <FadeInUp className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-eco-emerald/10 border border-eco-emerald/25 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-eco-emerald-dark">
             <Zap className="h-3.5 w-3.5" />
             Tailored Solar Engineering
           </span>
@@ -59,10 +62,10 @@ export function SolutionsGrid() {
             Whether you&apos;re powering a 3BHK home or a 2 MW manufacturing
             facility, we engineer systems built for maximum 25-year yield.
           </p>
-        </div>
+        </FadeInUp>
 
-        {/* Clean Horizontal Tab Bar */}
-        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5 sm:grid-cols-4">
+        {/* Spring Animated Tab Bar */}
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5 border border-slate-200/70 sm:grid-cols-4">
           {SOLUTIONS.map((sol) => {
             const isActive = sol.id === activeTab;
             return (
@@ -70,12 +73,19 @@ export function SolutionsGrid() {
                 key={sol.id}
                 type="button"
                 onClick={() => setActiveTab(sol.id)}
-                className={`rounded-xl px-3 py-3 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`relative z-10 rounded-xl px-3 py-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-solar-navy text-white shadow-sm"
-                    : "text-slate-600 hover:bg-white/70 hover:text-solar-navy"
+                    ? "text-white"
+                    : "text-slate-600 hover:text-solar-navy"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="solutions-active-tab"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-solar-navy shadow-md"
+                  />
+                )}
                 {sol.tabLabel}
               </button>
             );
@@ -86,15 +96,15 @@ export function SolutionsGrid() {
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSol.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="mt-8 grid gap-8 rounded-2xl border border-slate-200 bg-surface p-6 sm:p-10 lg:grid-cols-12 items-start"
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 grid gap-8 rounded-2xl border border-slate-200/90 bg-surface p-6 sm:p-10 lg:grid-cols-12 items-start shadow-sm"
           >
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-5">
-              <Badge className="bg-solar-amber/20 text-solar-navy hover:bg-solar-amber/25 font-bold">
+              <Badge className="bg-solar-amber/20 text-solar-navy border border-solar-amber/30 hover:bg-solar-amber/25 font-bold">
                 {currentSol.badge}
               </Badge>
               <div>
@@ -129,7 +139,7 @@ export function SolutionsGrid() {
                   {currentSol.idealFor.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700"
+                      className="rounded-lg bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs"
                     >
                       {tag}
                     </span>
@@ -137,36 +147,38 @@ export function SolutionsGrid() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-3">
-                <Link
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                <MotionActionLink
                   href="#lead-form"
-                  className="inline-flex items-center justify-center bg-solar-navy text-white hover:bg-solar-navy-light text-sm font-semibold rounded-xl px-6 py-3 transition-colors"
+                  fullWidthOnMobile={false}
+                  className="inline-flex items-center justify-center bg-solar-navy text-white hover:bg-solar-navy-light text-sm font-bold rounded-xl px-6 py-3 shadow-md shadow-solar-navy/15 transition-colors"
                 >
                   Request Custom Proposal
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-                <Button
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </MotionActionLink>
+
+                <MotionButton
                   type="button"
-                  variant="outline"
                   onClick={() => setSelectedSolution(currentSol)}
-                  className="rounded-xl border-slate-300 text-solar-navy hover:bg-white h-11 px-5 cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white text-solar-navy hover:border-solar-amber hover:bg-solar-amber/5 h-11 px-5 text-sm font-semibold shadow-xs transition-colors cursor-pointer"
                 >
-                  <Info className="mr-2 h-4 w-4" />
+                  <Info className="mr-2 h-4 w-4 text-solar-amber-hover" />
                   Technical Specs
-                </Button>
+                </MotionButton>
               </div>
             </div>
 
             {/* Right Visual Photo + Specs Card */}
-            <div className="lg:col-span-5 overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-sm">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+            <div className="lg:col-span-5 overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-md">
+              <div className="group relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={SOLUTION_IMAGES[currentSol.id]}
                   alt={currentSol.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-solar-navy/35 via-transparent to-transparent" />
               </div>
 
               <div className="p-6 space-y-4">

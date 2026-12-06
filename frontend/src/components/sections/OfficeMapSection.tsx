@@ -3,6 +3,7 @@
 import React from "react";
 import { MapPin, Clock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/data/solarData";
+import { FadeInUp, MotionActionLink } from "@/components/ui/MotionPrimitives";
 
 const OFFICE_ADDRESS =
   "Sahjanand Landmark, Ajwa Road, Bapod, Vadodara, Gujarat";
@@ -18,13 +19,13 @@ export function OfficeMapSection() {
     <section
       id="office-location"
       aria-labelledby="office-location-heading"
-      className="bg-surface py-16 sm:py-20 overflow-x-clip"
+      className="bg-white py-16 sm:py-20 overflow-x-clip border-t border-slate-100"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           {/* Left Office Details */}
-          <div className="lg:col-span-5 space-y-5">
-            <span className="inline-block rounded-full bg-solar-amber/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
+          <FadeInUp className="lg:col-span-5 space-y-5">
+            <span className="inline-block rounded-full bg-solar-amber/20 border border-solar-amber/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
               Visit Our Office
             </span>
             <h2
@@ -65,21 +66,21 @@ export function OfficeMapSection() {
             </div>
 
             <div className="pt-2">
-              <a
+              <MotionActionLink
                 href={MAP_DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-solar-navy px-5 py-3 text-sm font-bold text-white hover:bg-solar-navy/90 transition-colors"
+                external
+                fullWidthOnMobile={false}
+                className="inline-flex items-center gap-2 rounded-xl bg-solar-navy px-5 py-3 text-sm font-bold text-white hover:bg-solar-navy-light shadow-md shadow-solar-navy/15 transition-colors"
               >
                 Open in Google Maps
-                <ExternalLink className="h-4 w-4" />
-              </a>
+                <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </MotionActionLink>
             </div>
-          </div>
+          </FadeInUp>
 
           {/* Right Embedded Map */}
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <FadeInUp delay={0.08} className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
               <iframe
                 title={`${SITE_CONFIG.brandName} Vadodara Office Location`}
                 src={MAP_EMBED_URL}
@@ -89,7 +90,7 @@ export function OfficeMapSection() {
                 allowFullScreen
               />
             </div>
-          </div>
+          </FadeInUp>
         </div>
       </div>
     </section>

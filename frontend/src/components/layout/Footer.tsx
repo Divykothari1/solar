@@ -1,29 +1,30 @@
-
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, PhoneCall, ShieldCheck, Sun } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, PhoneCall, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/data/solarData";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="bg-solar-navy text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden bg-[#071222] text-slate-300 border-t border-white/10">
+      {/* Subtle Solar Grid Texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 solar-grid-pattern opacity-30"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-solar-amber text-solar-navy shrink-0">
-                <Sun className="h-5 w-5" />
-              </div>
-              <span className="font-heading text-lg font-extrabold text-white">
-                {SITE_CONFIG.brandName}
-              </span>
-            </div>
+            <Link href="#hero" className="inline-block focus:outline-none">
+              <BrandLogo variant="dark" size="sm" />
+            </Link>
             <p className="text-sm leading-relaxed text-slate-400">
               Practical rooftop solar solutions for homes, housing societies,
               shops, offices, and industrial properties across Vadodara &amp;
               Gujarat.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-semibold text-eco-emerald">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-eco-emerald/10 border border-eco-emerald/25 px-3 py-1.5 text-xs font-semibold text-eco-emerald">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               Site-Specific Solar Planning
             </div>
@@ -38,9 +39,10 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-solar-amber transition-colors"
+                    className="group inline-flex items-center gap-1 hover:text-solar-amber transition-all duration-200 hover:translate-x-1"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 text-solar-amber" />
                   </Link>
                 </li>
               ))}
@@ -55,7 +57,7 @@ export function Footer() {
               {SITE_CONFIG.serviceCities.map((city) => (
                 <span
                   key={city}
-                  className="rounded-md bg-white/5 px-2.5 py-1 text-xs text-slate-300"
+                  className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-xs text-slate-300 hover:border-solar-amber/40 hover:text-white transition-colors"
                 >
                   {city}
                 </span>
@@ -76,7 +78,7 @@ export function Footer() {
                 <PhoneCall className="h-4 w-4 text-eco-emerald shrink-0" />
                 <a
                   href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-white"
+                  className="hover:text-solar-amber transition-colors"
                 >
                   {SITE_CONFIG.phone}
                 </a>
@@ -85,7 +87,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-solar-amber shrink-0" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-white"
+                  className="hover:text-solar-amber transition-colors"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -99,7 +101,7 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights
             reserved.
           </p>
-          <p>{SITE_CONFIG.tagline}</p>
+          <p className="text-solar-amber/80 font-medium">{SITE_CONFIG.tagline}</p>
         </div>
       </div>
     </footer>

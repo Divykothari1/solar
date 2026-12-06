@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Loader2,
@@ -18,8 +19,8 @@ import { submitLead } from "@/services/leadService";
 import { useCalculatorContext } from "@/context/CalculatorContext";
 import { formatINR } from "@/lib/solarMath";
 import { SITE_CONFIG } from "@/data/solarData";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { FadeInUp, MotionButton } from "@/components/ui/MotionPrimitives";
 
 export function LeadCaptureForm() {
   const { lockedEstimate, clearLockedEstimate } = useCalculatorContext();
@@ -54,10 +55,11 @@ export function LeadCaptureForm() {
       setValue("propertyType", lockedEstimate.input.propertyType);
       setValue("monthlyBill", lockedEstimate.input.monthlyBill);
       setValue("city", lockedEstimate.input.city);
-      setServerResponse(null);
-      setWhatsappUrl(null);
     }
   }, [lockedEstimate, setValue]);
+
+  const activeServerResponse = lockedEstimate ? null : serverResponse;
+  const activeWhatsappUrl = lockedEstimate ? null : whatsappUrl;
 
   const onSubmit = async (data: LeadFormSchemaType) => {
     setSubmitting(true);
@@ -110,8 +112,8 @@ export function LeadCaptureForm() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 items-start">
           {/* Left Persuasion Column */}
-          <div className="lg:col-span-5 min-w-0 space-y-5">
-            <span className="inline-block rounded-full bg-solar-amber/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
+          <FadeInUp className="lg:col-span-5 min-w-0 space-y-5">
+            <span className="inline-block rounded-full bg-solar-amber/20 border border-solar-amber/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-solar-navy">
               Free Site Review &amp; Consultation
             </span>
             <h2
@@ -126,8 +128,10 @@ export function LeadCaptureForm() {
             </p>
 
             <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="h-5 w-5 text-eco-emerald shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-surface p-3.5 transition-colors hover:border-eco-emerald/35">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-eco-emerald/15 text-eco-emerald">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
                 <div>
                   <p className="font-semibold text-solar-navy text-sm">
                     Clear, Transparent Scope
@@ -138,8 +142,10 @@ export function LeadCaptureForm() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <PhoneCall className="h-5 w-5 text-eco-emerald shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-surface p-3.5 transition-colors hover:border-solar-amber/40">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-solar-amber/15 text-solar-amber-hover">
+                  <PhoneCall className="h-5 w-5" />
+                </div>
                 <div>
                   <p className="font-semibold text-solar-navy text-sm">
                     Direct Vadodara Team Support
@@ -150,12 +156,19 @@ export function LeadCaptureForm() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeInUp>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7 w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-surface p-4 sm:p-8 shadow-sm">
+          <FadeInUp
+            delay={0.08}
+            className="lg:col-span-7 w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-surface p-4 sm:p-8 shadow-md shadow-slate-200/40"
+          >
             {lockedEstimate && (
-              <div className="mb-5 flex items-start justify-between gap-2.5 rounded-xl border border-eco-emerald/30 bg-eco-emerald/10 px-3.5 py-3 text-xs sm:text-sm">
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-5 flex items-start justify-between gap-2.5 rounded-xl border border-eco-emerald/30 bg-eco-emerald/10 px-3.5 py-3 text-xs sm:text-sm"
+              >
                 <div className="flex items-start gap-2 text-solar-navy min-w-0">
                   <Lock className="h-4 w-4 text-eco-emerald-dark shrink-0 mt-0.5" />
                   <span className="break-words">
@@ -171,23 +184,27 @@ export function LeadCaptureForm() {
                   type="button"
                   onClick={clearLockedEstimate}
                   aria-label="Clear locked estimate"
-                  className="text-slate-500 hover:text-solar-navy shrink-0 p-0.5"
+                  className="text-slate-500 hover:text-solar-navy shrink-0 p-0.5 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
-              </div>
+              </motion.div>
             )}
 
-            {serverResponse?.success && (
-              <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-eco-emerald/40 bg-eco-emerald/10 p-4">
+            {activeServerResponse?.success && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-eco-emerald/40 bg-eco-emerald/10 p-4"
+              >
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="h-5 w-5 text-eco-emerald-dark shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm text-solar-navy">
                     <p className="font-bold">
                       Request Confirmed!{" "}
-                      {serverResponse.referenceId && (
+                      {activeServerResponse.referenceId && (
                         <span className="font-mono font-semibold text-slate-700">
-                          ({serverResponse.referenceId})
+                          ({activeServerResponse.referenceId})
                         </span>
                       )}
                     </p>
@@ -198,16 +215,18 @@ export function LeadCaptureForm() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  {whatsappUrl && (
-                    <a
-                      href={whatsappUrl}
+                  {activeWhatsappUrl && (
+                    <motion.a
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
+                      href={activeWhatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#1ebe5d] transition-colors"
+                      className="btn-solar-shimmer inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#1ebe5d] transition-colors shadow-xs"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       Open WhatsApp
-                    </a>
+                    </motion.a>
                   )}
                   <button
                     type="button"
@@ -216,12 +235,12 @@ export function LeadCaptureForm() {
                       setWhatsappUrl(null);
                     }}
                     aria-label="Dismiss confirmation"
-                    className="text-slate-500 hover:text-solar-navy p-1"
+                    className="text-slate-500 hover:text-solar-navy p-1 cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             <form
@@ -362,17 +381,16 @@ export function LeadCaptureForm() {
                 </div>
               </div>
 
-              {serverResponse && !serverResponse.success && (
+              {activeServerResponse && !activeServerResponse.success && (
                 <p className="rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
-                  {serverResponse.message}
+                  {activeServerResponse.message}
                 </p>
               )}
 
-              <Button
+              <MotionButton
                 type="submit"
-                size="lg"
                 disabled={submitting}
-                className="w-full h-auto min-h-12 py-3 px-4 whitespace-normal text-center bg-solar-amber text-solar-navy font-extrabold hover:bg-solar-amber-hover rounded-xl text-sm sm:text-base cursor-pointer"
+                className="w-full inline-flex items-center justify-center min-h-12.5 py-3 px-4 whitespace-normal text-center bg-gradient-to-r from-solar-amber via-amber-400 to-solar-amber text-solar-navy font-extrabold hover:from-amber-400 hover:to-solar-amber rounded-xl text-sm sm:text-base shadow-lg shadow-solar-amber/25 cursor-pointer disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -381,13 +399,13 @@ export function LeadCaptureForm() {
                   </>
                 ) : (
                   <>
-                    <Send className="mr-2 h-4 w-4 shrink-0" />
+                    <Send className="mr-2 h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     Book Free Site Survey &amp; Get Quote
                   </>
                 )}
-              </Button>
+              </MotionButton>
             </form>
-          </div>
+          </FadeInUp>
         </div>
       </div>
     </section>
